@@ -243,7 +243,8 @@ llama_context::llama_context(
 
         LLAMA_LOG_DEBUG("%s: backend_ptrs.size() = %zu\n", __func__, backend_ptrs.size());
 
-        const size_t max_nodes = this->graph_max_nodes();
+        // MEGREZ_MOE contains shared tensors, and the number of tensors in the actual computation graph is greater than the number of tensors in the model.
+        const size_t max_nodes = model.arch == LLM_ARCH_MEGREZ_MOE ? this->graph_max_nodes() * 2 : this->graph_max_nodes();
 
         LLAMA_LOG_DEBUG("%s: max_nodes = %zu\n", __func__, max_nodes);
 
